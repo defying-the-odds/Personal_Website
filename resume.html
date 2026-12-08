@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Logan's Resume</title>
+  <style>
+
+    :root {
+      --bg: white;
+      --text: black;
+      --accent: blue;
+      --font-size: 18px;
+    }
+
+    body.dark {
+      --bg: white;
+      --text: black;
+    }
+
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size);
+    }
+
+
+    h1, h2, h3 {
+      color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+
+    nav {
+      background: var(--accent);
+      padding: 12px 20px;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px 4px 4px 0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .resume-img {
+      border: 1px solid #999;
+    }
+
+
+    .project {
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+      margin-bottom: 30px;
+    }
+
+
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="projects.html">Projects</a>
+  </nav>
+
+  <h1>Resume</h1>
+    <img class="resume-img" src="resume.jpeg" alt="My resume">
+
+  <script>
+
+    function setColor(color) {
+      document.documentElement.style.setProperty("--accent", color);
+      localStorage.setItem("accent", color);
+    }
+
+
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("dark", document.body.classList.contains("dark"));
+    }
+
+
+    function changeFont(amount) {
+      var current = parseInt(
+        getComputedStyle(document.documentElement).getPropertyValue("--font-size")
+      );
+      var newSize = current + amount;
+
+      if (newSize < 12){
+            newSize = 12;
+      } 
+
+      if (newSize > 28) {
+          newSize = 28;
+      }
+      document.documentElement.style.setProperty("--font-size", newSize + "px");
+      localStorage.setItem("fontSize", newSize);
+    }
+
+
+    function resetStyle() {
+      localStorage.clear();
+      location.reload();
+    }
+
+
+  </script>
+
+</body>
+
+</html>

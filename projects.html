@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Logan Project Descriptions</title>
+  <style>
+
+    :root {
+      --bg: white;
+      --text: black;
+      --accent: blue;
+      --font-size: 18px;
+    }
+
+    body.dark {
+      --bg: white;
+      --text: black;
+    }
+
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, serif;
+      font-size: var(--font-size);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+
+    h1, h2, h3 {
+      color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+
+    nav {
+      background: var(--accent);
+      padding: 12px 20px;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px 4px 4px 0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+
+    img {
+      max-width: 100%;
+    }
+
+    .resume-img {
+      border: 1px solid #999;
+    }
+
+
+    .project {
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+      margin-bottom: 30px;
+    }
+  </style>
+
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+
+
+      <h1>Course Projects</h1>
+
+      <div class="project">
+        <h2>Fitness Tracker</h2>
+        <p>my team and I made a group orject that helps people track their workout. It helps
+          people know when they last worked out and what they did. It keeps them accountable and knowing what they will do next time.
+        </p>
+      </div>
+
+      <div class="project">
+        <h2>Multi Purpose Website</h2>
+        <p>In this project we build a webstie that hadm ultiple pages including a word frequency one, a number guessing game and a form validation page</p>
+      </div>
+
+      <div class="project">
+        <h2>Mini Personal Website</h2>
+        <p>This project was a mini website about you that had 9 images about ou and a bit of background info about you as well</p>
+      </div>
+
+      <script>
+
+
+        function setColor(color) {
+          document.documentElement.style.setProperty("--accent", color);
+          localStorage.setItem("accent", color);
+        }
+
+
+        function toggleDark() {
+          document.body.classList.toggle("dark");
+          localStorage.setItem("dark", document.body.classList.contains("dark"));
+        }
+
+
+        function changeFont(amount) {
+          var current = parseInt(
+            getComputedStyle(document.documentElement).getPropertyValue("--font-size")
+          );
+          var newSize = current + amount;
+
+          if (newSize < 12){
+            newSize = 12;
+          } 
+
+          if (newSize > 28) {
+            newSize = 28;
+          }
+          document.documentElement.style.setProperty("--font-size", newSize + "px");
+          localStorage.setItem("fontSize", newSize);
+        }
+
+
+        function resetStyle() {
+          localStorage.clear();
+          location.reload();
+        }
+
+
+      </script>
+
+  </body>
+
+</html>
